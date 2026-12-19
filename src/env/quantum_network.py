@@ -1479,9 +1479,10 @@ class QuantumNetwork:
         seed_index = self.next_topology_seed_index(
             advance_index=not self.sequential_topology_seeds_frozen
         )
+        
+        self.probability_storage = {}
         self._create_valid_network(self.seeds, seed_index, self.exclude_seeds)# , not self.eval)
         self.sampled_topology_seeds.append(self.current_topology_seed)
-        self.probability_storage = {}
 
         self.node_distances = {}
 
